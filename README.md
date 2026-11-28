@@ -23,7 +23,7 @@ Le fil rouge : **Brumea**, réseau de 28 cabinets d'expertise comptable, passe d
 | `SRV01` | Entra Connect, Cloud Sync, proxy d'application, Brumea Dossiers, poste d'administration | 10.10.0.20 |
 | `PC01` | poste Windows 11 joint au domaine | 10.10.0.30 |
 
-Et un tenant `brumeaNN.onmicrosoft.com` par participant, avec Microsoft Entra ID P2 et un abonnement Azure.
+Les VM sont hébergées par **Hexceos**. Le tenant `brumeaNN.onmicrosoft.com` de chaque participant, avec Microsoft Entra ID P2 et un abonnement Azure, est créé par **le client**. Qui fournit quoi : [guide d'installation du lab](guide-installation-lab.md#3-qui-fournit-quoi-à-lancer-au-moins-trois-semaines-avant).
 
 ## Les branches
 
