@@ -4,10 +4,12 @@ en BRUMEA\Administrateur. Ne modifie rien. Affiche un bilan OK / ÉCHEC avec la 
 
   pwsh -File C:\formation\lab\verifier-lab.ps1 -NN 01
   pwsh -File C:\formation\lab\verifier-lab.ps1 -NN 01 -Tenant   # ajoute les vérifications du tenant (connexion Graph)
+  pwsh -File C:\formation\lab\verifier-lab.ps1 -NN 01 -Tenant -NomTenant client-formation01.onmicrosoft.com
 #>
 param(
     [string] $NN = "01",
-    [switch] $Tenant
+    [switch] $Tenant,
+    [string] $NomTenant = ""
 )
 $resultats = [System.Collections.Generic.List[object]]::new()
 function Verifier($nom, [scriptblock] $test, $piste) {
@@ -32,12 +34,12 @@ Verifier "Accès login.microsoftonline.com:443" { (Test-NetConnection login.micr
 Verifier "TLS 1.2 .NET (Entra Connect)" { (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\.NETFramework\v4.0.30319").SchUseStrongCrypto -eq 1 } "relancer lab\preparer-srv01.ps1"
 
 if ($Tenant) {
-    $t = "brumea$NN.onmicrosoft.com"
+    $t = if ($NomTenant) { $NomTenant } else { "brumea$NN.onmicrosoft.com" }
     Connect-MgGraph -TenantId $t -NoWelcome -Scopes "Directory.Read.All", "Policy.Read.All", "RoleManagement.Read.Directory" | Out-Null
     Verifier "Tenant $t joignable" { Get-MgOrganization } "compte admin@$t, mot de passe, MFA de l'admin"
-    Verifier "Licence Entra ID P2" { Get-MgSubscribedSku | Where-Object { $_.ServicePlans.ServicePlanName -contains "AAD_PREMIUM_P2" } } "activer l'essai Microsoft Entra ID P2 (Facturation > Licences)"
+    Verifier "Licence Entra ID P2" { Get-MgSubscribedSku | Where-Object { $_.ServicePlans.ServicePlanName -contains "AAD_PREMIUM_P2" } } "demander au client d'activer Microsoft Entra ID P2 (Facturation > Licences)"
     Verifier "stagiaire.it présent" { Get-MgUser -Filter "startswith(userPrincipalName,'stagiaire.it')" } "lancer lab\initialiser-tenant.ps1 -NN $NN"
-    Verifier "Abonnement Azure" { (az account list --query "length(@)" -o tsv 2>$null) -ge 1 } "az login, puis vérifier l'abonnement fourni par l'organisme"
+    Verifier "Abonnement Azure" { (az account list --query "length(@)" -o tsv 2>$null) -ge 1 } "az login, puis vérifier l'abonnement Azure fourni par le client"
 }
 
 $resultats | Format-Table -AutoSize -Wrap
