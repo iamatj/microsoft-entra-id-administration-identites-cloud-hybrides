@@ -1,0 +1,8 @@
+[
+  {"ref": "RN-2026-014", "client": "Boulangerie Le Fournil de Cesson", "cabinet": "Rennes", "echeance": "2027-03-31", "etat": "Bilan en cours"},
+  {"ref": "RN-2026-087", "client": "SARL Menuiserie Hamon", "cabinet": "Rennes", "echeance": "2027-04-15", "etat": "Pièces manquantes"},
+  {"ref": "LO-2026-033", "client": "Armement de la Rade", "cabinet": "Lorient", "echeance": "2027-03-31", "etat": "Révision"},
+  {"ref": "LO-2026-041", "client": "Crêperie Ty Kouign", "cabinet": "Lorient", "echeance": "2027-05-31", "etat": "À démarrer"},
+  {"ref": "VA-2026-009", "client": "Ostréiculture du Golfe", "cabinet": "Vannes", "echeance": "2027-03-31", "etat": "Bilan en cours"},
+  {"ref": "QU-2026-002", "client": "Faïencerie de Locmaria", "cabinet": "Quimper", "echeance": "2027-04-30", "etat": "Reprise du dossier"}
+]

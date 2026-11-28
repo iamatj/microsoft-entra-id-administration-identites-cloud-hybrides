@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Erreur de connexion</h1>
+  <p class="erreur"><code>{{ resultat.get('error') }}</code></p>
+  <p>{{ resultat.get('error_description') }}</p>
+  <p>Pistes : REDIRECT_URI identique à l'URI de redirection de l'inscription d'application ; secret expiré ou mal copié (la valeur, pas l'ID) ; TENANT_ID.</p>
+</div>
+{% endblock %}

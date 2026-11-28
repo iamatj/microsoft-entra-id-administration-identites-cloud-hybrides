@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Bienvenue sur l'intranet des dossiers clients</h1>
+  {% if u %}
+    <p>Connecté en tant que <strong>{{ u.nom }}</strong> (<code>{{ u.upn }}</code>).</p>
+    <p>Rôles : {% for r in u.roles %}<code>{{ r }}</code> {% else %}<em>aucun rôle d'application</em>{% endfor %}</p>
+  {% else %}
+    <p>Vous n'êtes pas connecté. <a href="/connexion">Se connecter</a></p>
+  {% endif %}
+</div>
+{% if not mode_entra %}
+<div class="carte"><p><strong>Rappel du service informatique :</strong> votre mot de passe Dossiers est différent de votre mot de passe Windows. En cas d'oubli, appelez le 4242.</p></div>
+{% endif %}
+{% endblock %}

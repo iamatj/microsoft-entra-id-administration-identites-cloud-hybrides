@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Accès refusé (403)</h1>
+  <p><strong>{{ u.nom }}</strong> n'a pas le rôle d'application <code>{{ role }}</code>.</p>
+  <p>Rôles présents dans le jeton : {% for r in u.roles %}<code>{{ r }}</code> {% else %}<em>aucun</em>{% endfor %}</p>
+  {% if mode_entra %}<p>Piste : Applications d'entreprise &gt; Brumea Dossiers &gt; Utilisateurs et groupes &gt; affecter l'utilisateur ou son groupe à ce rôle, puis se déconnecter et se reconnecter.</p>{% endif %}
+</div>
+{% endblock %}

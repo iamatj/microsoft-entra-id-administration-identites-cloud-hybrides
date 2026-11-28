@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Connexion</h1>
+  <p>Identifiant et mot de passe <strong>propres à Brumea Dossiers</strong>.</p>
+  {% if erreur %}<p class="erreur">{{ erreur }}</p>{% endif %}
+  <form method="post">
+    <label>Identifiant<br><input name="identifiant" autocomplete="username"></label><br>
+    <label>Mot de passe<br><input name="mot_de_passe" type="password" autocomplete="current-password"></label><br>
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+{% endblock %}

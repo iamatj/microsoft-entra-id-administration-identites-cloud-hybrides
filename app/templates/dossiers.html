@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Dossiers clients</h1>
+  <table>
+    <tr><th>Référence</th><th>Client</th><th>Cabinet</th><th>Échéance</th><th>État</th></tr>
+    {% for d in dossiers %}<tr><td>{{ d.ref }}</td><td>{{ d.client }}</td><td>{{ d.cabinet }}</td><td>{{ d.echeance }}</td><td>{{ d.etat }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

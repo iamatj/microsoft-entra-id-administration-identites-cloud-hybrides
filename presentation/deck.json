@@ -1,0 +1,193 @@
+{
+  "title": "Microsoft Entra ID · Brumea",
+  "order": [
+    "cover",
+    "entreprise",
+    "personnages",
+    "principe",
+    "programme",
+    "branches",
+    "lab",
+    "j1-debut",
+    "c1-incident",
+    "c1-solution",
+    "c1-ad-entra",
+    "c1-editions",
+    "c1-tp",
+    "pause-j1-matin",
+    "c2-incident",
+    "c2-solution",
+    "c2-domaines",
+    "c2-tp",
+    "dejeuner-j1",
+    "c3-incident",
+    "c3-solution",
+    "c3-groupes",
+    "c3-identites-managees",
+    "c3-tp",
+    "pause-j1-aprem",
+    "qcm-j1",
+    "fin-j1",
+    "j2-debut",
+    "c4-incident",
+    "c4-solution",
+    "c4-gpo",
+    "c4-tp",
+    "pause-j2-matin",
+    "c5-incident",
+    "c5-solution",
+    "c5-authentification",
+    "c5-sync",
+    "c5-correspondance",
+    "c5-tp",
+    "dejeuner-j2",
+    "pause-j2-aprem",
+    "c6-incident",
+    "c6-solution",
+    "c6-jonctions",
+    "c6-tp",
+    "qcm-j2",
+    "fin-j2",
+    "j3-debut",
+    "c7-incident",
+    "c7-solution",
+    "c7-methodes",
+    "c7-mfa-ac",
+    "c7-tp",
+    "pause-j3-matin",
+    "c8-incident",
+    "c8-solution",
+    "c8-architecture",
+    "c8-tp",
+    "dejeuner-j3",
+    "c9-incident",
+    "c9-solution",
+    "c9-risques",
+    "c9-tp",
+    "pause-j3-aprem",
+    "c10-incident",
+    "c10-solution",
+    "c10-roles-rbac",
+    "c10-tp",
+    "qcm-j3",
+    "fin-j3",
+    "j4-debut",
+    "c11-incident",
+    "c11-solution",
+    "c11-objets",
+    "c11-oidc-saml",
+    "c11-tp",
+    "pause-j4-matin",
+    "c12-incident",
+    "c12-solution",
+    "c12-eligible-actif",
+    "c12-tp",
+    "dejeuner-j4",
+    "c13-incident",
+    "c13-solution",
+    "c13-journaux",
+    "c13-tp",
+    "pause-j4-aprem",
+    "c14-incident",
+    "c14-tp",
+    "epilogue",
+    "qcm-j4",
+    "fin"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "description": "Brumea, le programme, le lab",
+      "start": 0
+    },
+    {
+      "title": "Ch. 1 · Positionnement",
+      "description": "Jour 1 · AD DS et Entra ID, éditions, Zero Trust · TP 00",
+      "start": 7
+    },
+    {
+      "title": "Ch. 2 · Le tenant",
+      "description": "Jour 1 · domaines, DNS, paramètres, sécurité par défaut · TP 01",
+      "start": 14
+    },
+    {
+      "title": "Ch. 3 · Utilisateurs et groupes",
+      "description": "Jour 1 · groupes dynamiques, licences, identités managées, SSPR · TP 02",
+      "start": 19
+    },
+    {
+      "title": "Ch. 4 · AD DS et GPO",
+      "description": "Jour 2 · LSDOU, filtrage, magasin central ADMX · TP 03",
+      "start": 27
+    },
+    {
+      "title": "Ch. 5 · Identité hybride",
+      "description": "Jour 2 · PHS / PTA / ADFS, Connect Sync, Cloud Sync, correspondances · TP 04",
+      "start": 33
+    },
+    {
+      "title": "Ch. 6 · Appareils",
+      "description": "Jour 2 · inscrit, joint, joint hybride · TP 05",
+      "start": 41
+    },
+    {
+      "title": "Ch. 7 · MFA",
+      "description": "Jour 3 · méthodes, sans mot de passe, protection par mot de passe · TP 06",
+      "start": 47
+    },
+    {
+      "title": "Ch. 8 · Accès conditionnel",
+      "description": "Jour 3 · signaux, décision, contrôles, report-only, secours · TP 07",
+      "start": 54
+    },
+    {
+      "title": "Ch. 9 · ID Protection",
+      "description": "Jour 3 · risque utilisateur et de connexion · TP 08",
+      "start": 59
+    },
+    {
+      "title": "Ch. 10 · Rôles",
+      "description": "Jour 3 · rôles Entra vs RBAC Azure, unités administratives · TP 09",
+      "start": 64
+    },
+    {
+      "title": "Ch. 11 · Applications et SSO",
+      "description": "Jour 4 · inscriptions, applications d'entreprise, OIDC, SAML, proxy · TP 10",
+      "start": 70
+    },
+    {
+      "title": "Ch. 12 · PIM",
+      "description": "Jour 4 · éligible, actif, activation · TP 11",
+      "start": 77
+    },
+    {
+      "title": "Ch. 13 · Supervision",
+      "description": "Jour 4 · journaux, corbeille · TP 12",
+      "start": 82
+    },
+    {
+      "title": "Ch. 14 · Atelier de synthèse",
+      "description": "Jour 4 · le cabinet de Saint-Malo · TP 13",
+      "start": 87
+    },
+    {
+      "title": "Clôture",
+      "description": "Épilogue, QCM du jour 4, fin",
+      "start": 89
+    }
+  ],
+  "faces": {
+    "titre": {
+      "family": "Fraunces",
+      "href": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
+    },
+    "texte": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
+    },
+    "code": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM du jour 1 – Entra ID, le tenant et les identités cloud</title>
+<style>
+  :root {
+    --fond: #F4F1EA;
+    --carte: #ffffff;
+    --texte: #1b2631;
+    --secondaire: #4a5a6a;
+    --accent: #D9633B;
+    --sombre: #22313F;
+    --bon: #2a9d8f;
+    --faux: #c0392b;
+    --bord: #ded6c8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { background: var(--sombre); color: #fff; padding: 28px 16px; }
+  header > div, main, .actions, #score { max-width: 860px; margin: 0 auto; }
+  .surtitre { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 6px 0 8px; font-size: 30px; line-height: 1.2; }
+  header p.consigne { margin: 0; color: #d7dee6; }
+  main { padding: 24px 16px 8px; display: grid; gap: 16px; }
+  .question { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 18px 20px; }
+  .question h2 { margin: 0 0 4px; font-size: 18px; line-height: 1.4; }
+  .question .num { color: var(--accent); margin-right: 6px; }
+  .question .plusieurs { margin: 0 0 8px; font-size: 14px; color: var(--secondaire); }
+  label.choix { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; margin: 4px 0; border-radius: 8px; cursor: pointer; }
+  label.choix:hover { background: #f4efe6; }
+  label.choix input { margin-top: 5px; flex: none; }
+  code { font: 15px/1.4 ui-monospace, Consolas, monospace; background: #f1ece3; padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .corrige label.choix { cursor: default; }
+  .corrige label.choix:hover { background: none; }
+  label.choix.attendue { background: #e3f2ef; font-weight: 600; }
+  label.choix.erreur { background: #fbe9e7; text-decoration: line-through; }
+  .question.juste { border-left: 6px solid var(--bon); }
+  .question.fausse { border-left: 6px solid var(--faux); }
+  .verdict { font-weight: 700; margin: 10px 0 4px; }
+  .juste .verdict { color: var(--bon); }
+  .fausse .verdict { color: var(--faux); }
+  .explication { margin: 0; color: var(--secondaire); }
+  .actions { padding: 8px 16px 0; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 12px 22px; cursor: pointer; background: var(--accent); color: #fff; }
+  button.secondaire { background: var(--sombre); }
+  #rappel { color: var(--faux); margin: 0; }
+  #score { margin: 20px auto 48px; padding: 20px 16px; background: var(--sombre); color: #fff; border-radius: 14px; text-align: center; }
+  #score .note { font-size: 44px; font-weight: 800; margin: 0; }
+  #score p { margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<header><div>
+  <p class="surtitre">Microsoft Entra ID · Jour 1</p>
+  <h1>QCM du jour 1 – Entra ID, le tenant et les identités cloud</h1>
+  <p class="consigne">Une seule bonne réponse par question, sauf mention contraire. Le score et les explications s'affichent quand vous validez.</p>
+</div></header>
+<main id="qcm"></main>
+<div class="actions">
+  <button id="valider" type="button">Valider mes réponses</button>
+  <button id="recommencer" class="secondaire" type="button" hidden>Recommencer</button>
+  <p id="rappel" hidden></p>
+</div>
+<section id="score" hidden aria-live="polite"></section>
+<script>
+  // Les questions sont encodées pour ne pas lire les réponses d'un coup d'œil dans la source.
+  const DONNEES = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJxdWVzdGlvbnMiOiBbeyJxIjogIllhbm5pY2sgZGVtYW5kZSBwb3VycXVvaSBpbCBuZSBwZXV0IHBhcyDCqyBsaWVyIHVuZSBHUE8gwrsgw6AgdW4gdXRpbGlzYXRldXIgRW50cmEgSUQgY2xvdWQuIFF1ZWxsZSBlc3QgbGEgYm9ubmUgZXhwbGljYXRpb24gPyIsICJjaG9peCI6IFsiSWwgZmF1dCBwYXNzZXIgcGFyIGxlIG1vZHVsZSBNU09ubGluZSIsICJJbCBmYXV0IGQnYWJvcmQgYWN0aXZlciBsYSBsaWNlbmNlIFAxIiwgIkVudHJhIElEIG4nYSBuaSBPVSBuaSBHUE8gOiBjJ2VzdCB1biBhbm51YWlyZSBwbGF0IGludGVycm9nw6kgcGFyIGRlcyBwcm90b2NvbGVzIHdlYiAoT0lEQywgU0FNTCwgT0F1dGgpIiwgIkxlcyBHUE8gcydhcHBsaXF1ZW50IHNldWxlbWVudCBhdXggZ3JvdXBlcyBNaWNyb3NvZnQgMzY1Il0sICJib25uZXMiOiBbMl0sICJleHBsaWNhdGlvbiI6ICJFbnRyYSBJRCBuJ2VzdCBwYXMgdW4gQUQgZGFucyBsZSBjbG91ZCA6IHBhcyBkJ09VLCBwYXMgZGUgS2VyYmVyb3MgbmkgZGUgTERBUCBuYXRpZnMsIHBhcyBkZSBHUE8uIExhIGNvbmZpZ3VyYXRpb24gZGVzIHBvc3RlcyBwYXNzZSBwYXIgSW50dW5lIChjaGFwaXRyZSAxKS4ifSwgeyJxIjogIlF1ZWxsZXMgZm9uY3Rpb25zIGV4aWdlbnQgTWljcm9zb2Z0IEVudHJhIElEIFAyIChldCBwYXMgc2V1bGVtZW50IFAxKSA/IiwgImNob2l4IjogWyJFbnRyYSBJRCBQcm90ZWN0aW9uIChyaXNxdWUgdXRpbGlzYXRldXIgZXQgZGUgY29ubmV4aW9uKSIsICJMJ2FjY8OocyBjb25kaXRpb25uZWwgZGUgYmFzZSIsICJMZXMgZ3JvdXBlcyBkeW5hbWlxdWVzIiwgIlByaXZpbGVnZWQgSWRlbnRpdHkgTWFuYWdlbWVudCJdLCAiYm9ubmVzIjogWzAsIDNdLCAiZXhwbGljYXRpb24iOiAiTCdhY2PDqHMgY29uZGl0aW9ubmVsIGV0IGxlcyBncm91cGVzIGR5bmFtaXF1ZXMgc29udCBlbiBQMS4gUElNIGV0IElEIFByb3RlY3Rpb24gKGRvbmMgbCdhY2PDqHMgY29uZGl0aW9ubmVsIGJhc8OpIHN1ciBsZSByaXNxdWUpIHNvbnQgZW4gUDIgOiB0YWJsZWF1IGRlcyDDqWRpdGlvbnMgZHUgY2hhcGl0cmUgMSwgbGljZW5jZXMgdnVlcyBhdSBUUCAwMC4ifSwgeyJxIjogIkRhbnMgbGUgcHJpbmNpcGUgWmVybyBUcnVzdCwgcXVlIHZldXQgZGlyZSDCqyBzdXBwb3NlciBsYSBjb21wcm9taXNzaW9uIMK7ID8iLCAiY2hvaXgiOiBbIkJsb3F1ZXIgdG91cyBsZXMgYWNjw6hzIGRlcHVpcyBJbnRlcm5ldCIsICJMaW1pdGVyIGxlIHJheW9uIGQnYWN0aW9uIGQndW4gY29tcHRlIHZvbMOpIDogc2VnbWVudGF0aW9uLCBtb2luZHJlIHByaXZpbMOoZ2UsIGpvdXJuYXV4IiwgIkNoYW5nZXIgdG91cyBsZXMgbW90cyBkZSBwYXNzZSBjaGFxdWUgbW9pcyIsICJGYWlyZSBjb25maWFuY2UgYXUgcsOpc2VhdSBpbnRlcm5lIl0sICJib25uZXMiOiBbMV0sICJleHBsaWNhdGlvbiI6ICJMZXMgdHJvaXMgcHJpbmNpcGVzIDogdsOpcmlmaWVyIGV4cGxpY2l0ZW1lbnQsIG1vaW5kcmUgcHJpdmlsw6hnZSwgc3VwcG9zZXIgbGEgY29tcHJvbWlzc2lvbi4gTGUgdHJvaXNpw6htZSBuZSBmYWl0IGp1c3RlbWVudCBwYXMgY29uZmlhbmNlIGF1IHLDqXNlYXUgaW50ZXJuZSAoY2hhcGl0cmUgMSkuIn0sIHsicSI6ICJQb3VycXVvaSBgQ29ubmVjdC1Nc29sU2VydmljZWAgZXQgYENvbm5lY3QtQXp1cmVBRGAgbmUgZG9pdmVudCBwbHVzIGFwcGFyYcOudHJlIGRhbnMgbGVzIHNjcmlwdHMgZGUgQnJ1bWVhID8iLCAiY2hvaXgiOiBbIklscyBuZSBnw6hyZW50IHBhcyBsZXMgaW52aXTDqXMiLCAiSWxzIG5lIGZvbmN0aW9ubmVudCBxdSdlbiBQb3dlclNoZWxsIDciLCAiTGVzIG1vZHVsZXMgTVNPbmxpbmUgZXQgQXp1cmVBRCBzb250IHJldGlyw6lzIDogb24gdXRpbGlzZSBNaWNyb3NvZnQgR3JhcGggUG93ZXJTaGVsbCIsICJJbHMgZXhpZ2VudCB1bmUgbGljZW5jZSBQMiJdLCAiYm9ubmVzIjogWzJdLCAiZXhwbGljYXRpb24iOiAiTGVzIGFuY2llbnMgbW9kdWxlcyBzb250IHJldGlyw6lzIGF1IHByb2ZpdCBkdSBtb2R1bGUgTWljcm9zb2Z0LkdyYXBoIChgQ29ubmVjdC1NZ0dyYXBoIC1TY29wZXMg4oCmYCkuIEMnZXN0IGxlIHByZW1pZXIgcGnDqGdlIHNpZ25hbMOpIGF1IFRQIDAwLiJ9LCB7InEiOiAiUG91ciB2w6lyaWZpZXIgbGUgZG9tYWluZSBgYnJ1bWVhTk4uPGRvbWFpbmUtZHUtbGFiPmAsIHF1ZSBmYXV0LWlsIGNyw6llciBkYW5zIGxhIHpvbmUgRE5TID8iLCAiY2hvaXgiOiBbIlVuIENOQU1FIHZlcnMgYnJ1bWVhTk4ub25taWNyb3NvZnQuY29tIiwgIlVuIGVucmVnaXN0cmVtZW50IFRYVCAob3UgTVgpIGF2ZWMgbGEgdmFsZXVyIE1TPeKApiBkb25uw6llIHBhciBFbnRyYSBJRCIsICJVbiBlbnJlZ2lzdHJlbWVudCBBIHZlcnMgbG9naW4ubWljcm9zb2Z0b25saW5lLmNvbSIsICJSaWVuIDogbGEgdsOpcmlmaWNhdGlvbiBlc3QgYXV0b21hdGlxdWUiXSwgImJvbm5lcyI6IFsxXSwgImV4cGxpY2F0aW9uIjogIkVudHJhIElEIGRvbm5lIHVuZSB2YWxldXIgYE1TPW1z4oCmYCDDoCBwdWJsaWVyIGVuIFRYVCAob3UgTVgpIDogbGEgdsOpcmlmaWNhdGlvbiBwcm91dmUgcXVlIHZvdXMgcG9zc8OpZGV6IGxlIGRvbWFpbmUgKFRQIDAxKS4ifSwgeyJxIjogIkxhIHPDqWN1cml0w6kgcGFyIGTDqWZhdXQgZXN0IGFjdGl2w6llLiBRdSdlc3QtY2UgcXVpIGVzdCB2cmFpID8iLCAiY2hvaXgiOiBbIkVsbGUgcGVybWV0IGQnZXhjbHVyZSB1biBjb21wdGUgZGUgc2Vjb3VycyIsICJFbGxlIGV4aWdlIHVuZSBsaWNlbmNlIFAxIiwgIkVsbGUgaW1wb3NlIGwnaW5zY3JpcHRpb24gTUZBIMOgIHRvdXMgbGVzIHV0aWxpc2F0ZXVycyBldCBibG9xdWUgbCdhdXRoZW50aWZpY2F0aW9uIGjDqXJpdMOpZSIsICJFbGxlIG5lIHBldXQgcGFzIGNvZXhpc3RlciBhdmVjIGRlcyBwb2xpdGlxdWVzIGQnYWNjw6hzIGNvbmRpdGlvbm5lbCBhY3RpdmVzIl0sICJib25uZXMiOiBbMiwgM10sICJleHBsaWNhdGlvbiI6ICJHcmF0dWl0ZSBldCBzYW5zIHLDqWdsYWdlLCBlbGxlIG5lIHBlcm1ldCBhdWN1bmUgZXhjbHVzaW9uIDogYydlc3QgcG91ciBjZWxhIHF1J2F1IFRQIDA3IG9uIGxhIHJlbXBsYWNlIHBhciBsJ2FjY8OocyBjb25kaXRpb25uZWwgKG9uIG5lIHBldXQgcGFzIGF2b2lyIGxlcyBkZXV4KS4ifSwgeyJxIjogIkxlIHN0YWdpYWlyZSBhIGludml0w6kgdW4gwqsgY29uc3VsdGFudCDCuy4gUXVlbCByw6lnbGFnZSBlbXDDqmNoZSBxdWUgY2VsYSBzZSByZXByb2R1aXNlID8iLCAiY2hvaXgiOiBbIkTDqXNhY3RpdmVyIGxlIGNvbXB0ZSBkdSBzdGFnaWFpcmUiLCAiQWN0aXZlciBTU1BSIiwgIlN1cHByaW1lciBsZSBkb21haW5lIG9ubWljcm9zb2Z0LmNvbSIsICJQYXJhbcOodHJlcyBkZSBjb2xsYWJvcmF0aW9uIGV4dGVybmUgOiBpbnZpdGF0aW9ucyByw6lzZXJ2w6llcyBhdXggYWRtaW5pc3RyYXRldXJzIGV0IGF1IHLDtGxlIEludml0ZXVyIl0sICJib25uZXMiOiBbM10sICJleHBsaWNhdGlvbiI6ICJJZGVudGl0w6lzIGV4dGVybmVzID4gUGFyYW3DqHRyZXMgZGUgY29sbGFib3JhdGlvbiBleHRlcm5lIDogwqsgUXVpIHBldXQgaW52aXRlciDCuy4gUsOpZ2zDqSBhdSBUUCAwMSwgYXZlYyBsZXMgZG9tYWluZXMgYXV0b3Jpc8Opcy4ifSwgeyJxIjogIlVuZSByZWNydWUgY3LDqcOpZSBwYXIgYGNyZWVyLXJlY3J1ZXMucHMxYCBuZSByZcOnb2l0IHBhcyBzYSBsaWNlbmNlLiBDYXVzZSBsYSBwbHVzIHByb2JhYmxlID8iLCAiY2hvaXgiOiBbIkxlIGNvbXB0ZSBuJ2EgcGFzIGRlIHJlc3BvbnNhYmxlIiwgIlVzYWdlTG9jYXRpb24gbidlc3QgcGFzIHJlbnNlaWduw6kiLCAiTGUgY29tcHRlIGVzdCBkYW5zIHVuIGdyb3VwZSBkeW5hbWlxdWUiLCAiTGUgbW90IGRlIHBhc3NlIGVzdCB0cm9wIGNvdXJ0Il0sICJib25uZXMiOiBbMV0sICJleHBsaWNhdGlvbiI6ICJVbmUgbGljZW5jZSBuZSBzJ2F0dHJpYnVlIHBhcyBzYW5zIHBheXMgZCd1dGlsaXNhdGlvbiAoYC1Vc2FnZUxvY2F0aW9uIEZSYCkuIEMnw6l0YWl0IHVuIGRlcyBib2d1ZXMgZHUgc2NyaXB0IGF1IFRQIDAyLCBhdmVjIGwnVVBOIGVuIEBicnVtZWEubG9jYWwgZXQgbGVzIGFjY2VudHMgZGFucyBsZXMgYWxpYXMuIn0sIHsicSI6ICJMYSByw6hnbGUgYHVzZXIuZGVwYXJ0bWVudCAtZXEgXCJQYWllXCJgIGR1IGdyb3VwZSBEWU4tUGFpZSBuZSBtb250cmUgcGFzIGVuY29yZSBDYW1pbGxlIFBlcnJvdCwgY3LDqcOpZSBpbCB5IGEgMiBtaW51dGVzLiBRdWUgZmFpcmUgPyIsICJjaG9peCI6IFsiQWpvdXRlciBDYW1pbGxlIMOgIGxhIG1haW4gZGFucyBEWU4tUGFpZSIsICJDaGFuZ2VyIGxlIHR5cGUgZHUgZ3JvdXBlIGVuIE1pY3Jvc29mdCAzNjUiLCAiQXR0ZW5kcmUgOiBsJ2FwcGFydGVuYW5jZSBkeW5hbWlxdWUgZXN0IGNhbGN1bMOpZSBkZSBmYcOnb24gYXN5bmNocm9uZSIsICJSZWNyw6llciBsZSBncm91cGUiXSwgImJvbm5lcyI6IFsyXSwgImV4cGxpY2F0aW9uIjogIk9uIG5lIHBldXQgcGFzIGFqb3V0ZXIgZGUgbWVtYnJlIMOgIGxhIG1haW4gZGFucyB1biBncm91cGUgZHluYW1pcXVlIDsgbGUgY2FsY3VsIHByZW5kIHF1ZWxxdWVzIG1pbnV0ZXMsIHBhcmZvaXMgcGx1cyAoVFAgMDIpLiDCqyBWYWxpZGVyIGxlcyByw6hnbGVzIMK7IHBlcm1ldCBkZSB0ZXN0ZXIgdG91dCBkZSBzdWl0ZS4ifSwgeyJxIjogIkxlIGxvZ2ljaWVsIGRlIHNhdXZlZ2FyZGUgZGUgQnJ1bWVhIGRvaXQgbGlyZSB1biBjb21wdGUgZGUgc3RvY2thZ2UgQXp1cmUgZGVwdWlzIHVuZSBWTSBBenVyZS4gUXVlbGxlIGlkZW50aXTDqSBjaG9pc2lyID8iLCAiY2hvaXgiOiBbIlVuIGNvbXB0ZSB1dGlsaXNhdGV1ciBzdmMtc2F1dmVnYXJkZSBhdmVjIHVuIG1vdCBkZSBwYXNzZSBxdWkgbidleHBpcmUgamFtYWlzIiwgIlVuIGludml0w6kgQjJCIiwgIkxlIGNvbXB0ZSBkZSBZYW5uaWNrIiwgIlVuZSBpZGVudGl0w6kgbWFuYWfDqWUiXSwgImJvbm5lcyI6IFszXSwgImV4cGxpY2F0aW9uIjogIlVuZSBpZGVudGl0w6kgbWFuYWfDqWUgbidhIHBhcyBkZSBzZWNyZXQgw6AgZ8OpcmVyIG5pIMOgIGZhaXJlIGZ1aXRlciA6IEF6dXJlIHMnZW4gb2NjdXBlLiBDJ2VzdCBsJ29wcG9zw6kgZGUgYHN2Yy1zYXV2ZWdhcmRlYCAoVFAgMDIsIGlkLWJydW1lYS1zYXV2ZWdhcmRlKS4ifV19"), c => c.charCodeAt(0))));
+  const $ = id => document.getElementById(id);
+  const echapper = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // `code` entre accents graves
+  const enrichir = s => echapper(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  function afficher() {
+    $("qcm").innerHTML = DONNEES.questions.map((q, i) => {
+      const multiple = q.bonnes.length > 1;
+      const type = multiple ? "checkbox" : "radio";
+      return `<section class="question" id="q${i}">
+        <h2><span class="num">${i + 1}.</span>${enrichir(q.q)}</h2>
+        ${multiple ? `<p class="plusieurs">Plusieurs réponses attendues (${q.bonnes.length}).</p>` : ""}
+        ${q.choix.map((c, j) => `<label class="choix" id="q${i}c${j}"><input type="${type}" name="q${i}" value="${j}"> <span>${enrichir(c)}</span></label>`).join("")}
+        <div class="retour"></div>
+      </section>`;
+    }).join("");
+  }
+
+  function reponses(i) {
+    return [...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(e => Number(e.value));
+  }
+
+  function valider() {
+    const vides = DONNEES.questions.filter((_, i) => reponses(i).length === 0).length;
+    if (vides && $("rappel").dataset.vu !== "1") {
+      $("rappel").textContent = `${vides} question(s) sans réponse. Cliquez de nouveau pour valider quand même.`;
+      $("rappel").hidden = false;
+      $("rappel").dataset.vu = "1";
+      return;
+    }
+    let total = 0;
+    DONNEES.questions.forEach((q, i) => {
+      const r = reponses(i).sort().join(",");
+      const juste = r === [...q.bonnes].sort().join(",");
+      if (juste) total++;
+      const bloc = $(`q${i}`);
+      bloc.classList.add("corrige", juste ? "juste" : "fausse");
+      q.choix.forEach((_, j) => {
+        const l = $(`q${i}c${j}`);
+        l.querySelector("input").disabled = true;
+        if (q.bonnes.includes(j)) l.classList.add("attendue");
+        else if (l.querySelector("input").checked) l.classList.add("erreur");
+      });
+      bloc.querySelector(".retour").innerHTML =
+        `<p class="verdict">${juste ? "Bonne réponse" : (r ? "Réponse incorrecte" : "Pas de réponse")}</p>` +
+        `<p class="explication">${enrichir(q.explication)}</p>`;
+    });
+    const n = DONNEES.questions.length;
+    const message = total === n ? "Parfait !" : total >= Math.ceil(n * 0.7) ? "Bien joué : relisez les explications des questions manquées."
+      : "Relisez les explications : on reprend ces points ensemble.";
+    $("score").innerHTML = `<p class="note">${total} / ${n}</p><p>${message}</p>`;
+    $("score").hidden = false;
+    $("rappel").hidden = true;
+    $("valider").hidden = true;
+    $("recommencer").hidden = false;
+    $("score").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function recommencer() {
+    afficher();
+    $("score").hidden = true;
+    $("valider").hidden = false;
+    $("recommencer").hidden = true;
+    $("rappel").dataset.vu = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("valider").addEventListener("click", valider);
+  $("recommencer").addEventListener("click", recommencer);
+  afficher();
+</script>
+</body>
+</html>

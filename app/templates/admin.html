@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenu %}
+<div class="carte">
+  <h1>Administration</h1>
+  <p>Réservé au rôle <code>Dossiers.Admin</code>.</p>
+  <table><tr><th>Paramètre</th><th>Valeur</th></tr>
+  {% for k, v in conf.items() %}<tr><td>{{ k }}</td><td><code>{{ v }}</code></td></tr>{% endfor %}</table>
+</div>
+{% endblock %}

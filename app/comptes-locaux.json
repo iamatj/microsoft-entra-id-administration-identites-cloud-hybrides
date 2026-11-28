@@ -1,0 +1,5 @@
+{
+  "j.martin": {"nom": "Julien Martin", "mot_de_passe": "Dossiers2019", "roles": ["Dossiers.Lecture"]},
+  "s.daniel": {"nom": "Sophie Daniel", "mot_de_passe": "Vannes56", "roles": ["Dossiers.Lecture", "Dossiers.Admin"]},
+  "m.riou": {"nom": "Maëlle Riou", "mot_de_passe": "Lorient56", "roles": ["Dossiers.Lecture"]}
+}
