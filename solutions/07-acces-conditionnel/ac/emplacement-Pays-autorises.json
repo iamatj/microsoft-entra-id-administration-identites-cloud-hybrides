@@ -1,0 +1,17 @@
+{
+  "@odata.type": "#microsoft.graph.countryNamedLocation",
+  "countriesAndRegions": [
+    "FR",
+    "BE",
+    "LU",
+    "DE",
+    "CH",
+    "IT",
+    "ES",
+    "AD",
+    "MC"
+  ],
+  "countryLookupMethod": "clientIpAddress",
+  "displayName": "Pays-autorises",
+  "includeUnknownCountriesAndRegions": false
+}

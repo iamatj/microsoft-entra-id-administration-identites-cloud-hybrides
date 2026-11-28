@@ -1,0 +1,53 @@
+{
+  "conditions": {
+    "applications": {
+      "applicationFilter": null,
+      "excludeApplications": [],
+      "includeApplications": [
+        "All"
+      ],
+      "includeAuthenticationContextClassReferences": [],
+      "includeUserActions": []
+    },
+    "authenticationFlows": null,
+    "clientAppTypes": [
+      "all"
+    ],
+    "clientApplications": null,
+    "devices": null,
+    "insiderRiskLevels": null,
+    "locations": null,
+    "platforms": null,
+    "servicePrincipalRiskLevels": [],
+    "signInRiskLevels": [],
+    "userRiskLevels": [],
+    "users": {
+      "excludeGroups": [],
+      "excludeGuestsOrExternalUsers": null,
+      "excludeRoles": [],
+      "excludeUsers": [
+        "3c2f9a71-5d4e-4b8a-9f1e-0a6b7c8d9e01",
+        "3c2f9a71-5d4e-4b8a-9f1e-0a6b7c8d9e02"
+      ],
+      "includeGroups": [
+        "8e4d2b19-6a3c-4f57-b0d2-1c9e7f5a3b64"
+      ],
+      "includeGuestsOrExternalUsers": null,
+      "includeRoles": [],
+      "includeUsers": []
+    }
+  },
+  "displayName": "CA005-Appareil-Conforme-ou-Joint-Hybride-Paie",
+  "grantControls": {
+    "authenticationStrength": null,
+    "builtInControls": [
+      "compliantDevice",
+      "domainJoinedDevice"
+    ],
+    "customAuthenticationFactors": [],
+    "operator": "OR",
+    "termsOfUse": []
+  },
+  "sessionControls": null,
+  "state": "enabledForReportingButNotEnforced"
+}
