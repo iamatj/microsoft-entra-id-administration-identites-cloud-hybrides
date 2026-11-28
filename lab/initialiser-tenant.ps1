@@ -11,13 +11,15 @@ Ce qu'il fait (ce sont les défauts que les TP corrigent) :
   - un invité « consultant » (TP 01).
 
   .\initialiser-tenant.ps1 -NN 01
+  .\initialiser-tenant.ps1 -NN 01 -NomTenant client-formation01.onmicrosoft.com   # si le client a choisi un autre nom
 #>
 param(
     [string] $NN = "01",
-    [string] $MotDePasse = "Brumea-Lab-2026!"
+    [string] $MotDePasse = "Brumea-Lab-2026!",
+    [string] $NomTenant = ""
 )
 $ErrorActionPreference = "Stop"
-$Tenant = "brumea$NN.onmicrosoft.com"
+$Tenant = if ($NomTenant) { $NomTenant } else { "brumea$NN.onmicrosoft.com" }
 $bilan = [ordered]@{}
 
 Connect-MgGraph -TenantId $Tenant -NoWelcome -Scopes "User.ReadWrite.All", "Directory.ReadWrite.All", `
