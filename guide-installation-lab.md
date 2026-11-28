@@ -20,20 +20,36 @@ Comptes : `BRUMEA\Administrateur` (DC01, SRV01), administrateur local sur PC01. 
 |---------|--------|
 | Tenant | `brumeaNN.onmicrosoft.com` (NN = numéro du participant, 01 à 12) |
 | Compte d'administration | `admin@brumeaNN.onmicrosoft.com`, **administrateur global** |
-| Licences | essai **Microsoft Entra ID P2** (25 licences) ; Microsoft 365 E5 en essai si possible |
+| Licences | **Microsoft Entra ID P2** (25 licences, essai ou payantes) ; Microsoft 365 E5 en plus si le client l'a |
 | Abonnement Azure | un abonnement (ou un groupe de ressources avec le rôle Propriétaire) : identités managées, RBAC Azure, Log Analytics |
 | Domaine personnalisé | `brumeaNN.<domaine-du-lab>` : le formateur ajoute l'enregistrement TXT dans la zone DNS du lab au TP 01 |
 
 Sans domaine personnalisé, tout fonctionne en `onmicrosoft.com` : le TP 01 le signale, et au TP 04 les UPN prennent le suffixe `brumeaNN.onmicrosoft.com`.
 
-## 3. À demander à l'organisme (au moins trois semaines avant)
+## 3. Qui fournit quoi (à lancer au moins trois semaines avant)
 
-1. Les 3 VM par participant, avec les noms, IP et tailles ci-dessus, en Windows **sous licence** (pas d'édition d'évaluation expirée le jour J).
-2. Un tenant Entra ID **neuf** par participant, avec un compte administrateur global et l'essai P2 activé (les essais demandent parfois une carte bancaire ou un numéro de téléphone : c'est à l'organisme de les ouvrir).
-3. Un abonnement Azure par participant (ou un abonnement partagé avec un groupe de ressources par participant).
-4. Un téléphone par participant avec **Microsoft Authenticator** (les participants utilisent le leur : le dire dans la convocation). En option : une clé FIDO2 par participant pour le TP sans mot de passe.
-5. L'autorisation de sortie HTTPS vers les services Microsoft et GitHub ; Tor autorisé ou non (TP 08 : une alternative est prévue).
-6. Une zone DNS que le formateur peut modifier (`<domaine-du-lab>`), pour les enregistrements TXT des domaines personnalisés. Sinon : rester en `onmicrosoft.com`.
+Le lab a deux fournisseurs : **Hexceos** héberge les machines, **le client** crée les tenants. Le formateur ne crée rien lui-même.
+
+### Hexceos : les machines et le réseau
+
+1. Les 3 VM par participant, avec les noms, IP et tailles du § 1, en Windows **sous licence** (pas d'édition d'évaluation expirée le jour J).
+2. Un réseau `10.10.0.0/24` isolé par participant, avec sortie HTTPS vers les services Microsoft (`login.microsoftonline.com`, `graph.microsoft.com`, `*.msappproxy.net`, `*.servicebus.windows.net`), la PowerShell Gallery et GitHub.
+3. L'accès Bureau à distance des participants à chaque VM, et la liste des adresses et identifiants à remettre le premier matin.
+4. Tor autorisé ou non en sortie (TP 08 : une alternative est prévue si non).
+5. Un instantané des VM juste après la préparation (§ 4), pour restaurer un participant bloqué sans tout refaire.
+
+### Le client : les tenants
+
+1. Un tenant Entra ID **neuf et dédié à la formation** par participant, jamais un tenant de production : les TP désactivent la sécurité par défaut, créent des administrateurs globaux et des politiques d'accès conditionnel.
+2. Le nom `brumeaNN.onmicrosoft.com` si disponible. Sinon, le client communique les noms réels : les participants les reportent dans `$Tenant` en tête de chaque TP, rien d'autre ne change.
+3. Un compte `admin@…` **administrateur global** par tenant, sans MFA imposée au départ (le TP 06 la met en place), mot de passe remis au formateur.
+4. **Microsoft Entra ID P2** actif sur 25 licences dès la veille (l'essai de 30 jours couvre les 4 jours s'il est ouvert moins de deux semaines avant).
+5. Un abonnement Azure rattaché au tenant, ou un groupe de ressources avec le rôle Propriétaire pour `admin@…` (identités managées, RBAC Azure, Log Analytics).
+6. En option, une zone DNS où ajouter les enregistrements TXT des domaines personnalisés (`<domaine-du-lab>`). Sinon : rester en `onmicrosoft.com`.
+
+### Les participants
+
+Un téléphone avec **Microsoft Authenticator** (le dire dans la convocation). En option : une clé FIDO2 chacun pour le TP sans mot de passe.
 
 ## 4. Préparation en une commande par machine
 
@@ -65,6 +81,8 @@ Set-ExecutionPolicy -Scope Process Bypass -Force
 ```powershell
 pwsh -File C:\formation\lab\initialiser-tenant.ps1 -NN 01
 ```
+
+Si le client a donné un autre nom de tenant, ajouter `-NomTenant <nom>.onmicrosoft.com` (même chose pour `verifier-lab.ps1`).
 
 Chaque script est relançable sans risque et finit par un bilan OK / ÉCHEC.
 
@@ -105,5 +123,5 @@ Résultat attendu : toutes les lignes `OK`, puis `Lab prêt.`
 | `Install-Module` échoue | PowerShell Gallery bloquée, ou TLS 1.0 | `[Net.ServicePointManager]::SecurityProtocol = 'Tls12'` ; vérifier le proxy |
 | Brumea Dossiers ne répond pas | tâche arrêtée, dépendance Python manquante | `C:\Brumea\python\python.exe C:\formation\app\app.py` pour voir l'erreur |
 | `Connect-MgGraph` boucle ou refuse | consentement administrateur aux autorisations demandées | se connecter avec `admin@…` et cocher « Consentement au nom de votre organisation » |
-| Pas de licence P2 | essai non activé | Centre d'administration Microsoft 365 > Facturation > Acheter des services > Microsoft Entra ID P2 (essai) |
+| Pas de licence P2 | licence non activée par le client | demander au client de l'activer ; en dépannage, Centre d'administration Microsoft 365 > Facturation > Acheter des services > Microsoft Entra ID P2 (essai) |
 | L'assistant Entra Connect refuse le compte | compte avec MFA obligatoire ou rôle insuffisant | utiliser `admin@…onmicrosoft.com` (administrateur global ou administrateur de l'identité hybride) |
